@@ -636,11 +636,12 @@
               type="text"
               id="namaPenanggungJawab"
               name="namaPenanggungJawab"
-              class="form-control"
+              class="form-control nama-input"
               placeholder="Masukkan nama lengkap penanggung jawab"
+              autocomplete="name"
               required
             >
-            <div class="field-error" id="errPenanggungJawab">Nama penanggung jawab wajib diisi.</div>
+            <div class="field-error" id="errPenanggungJawab">Nama penanggung jawab wajib diisi (tanpa angka).</div>
           </div>
 
           <div class="form-group">
@@ -663,11 +664,14 @@
               type="tel"
               id="waPenanggungJawab"
               name="waPenanggungJawab"
-              class="form-control"
+              class="form-control wa-input"
               placeholder="Contoh: 081234567890"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              autocomplete="tel"
               required
             >
-            <div class="field-error" id="errWaPenanggungJawab">Nomor WA penanggung jawab wajib diisi.</div>
+            <div class="field-error" id="errWaPenanggungJawab">Nomor WA wajib diisi dengan angka saja (8–15 digit).</div>
           </div>
 
           <div class="form-group" style="margin-bottom: 0;">
@@ -765,7 +769,6 @@
 
   <script>
     (function () {
-      // GANTI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA (berakhiran /exec)
       const SCRIPT_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbxl-an5v2djWr13RGLCW7uxV4K1FqWjNpobcd5eDp0ZJUGuzo2N7eirU9l2NH0zy_vH/exec";
 
       // Daftar RT 01 s.d. 14, mengecualikan RT 08, 09, 10, 14
@@ -788,6 +791,101 @@
         "Fisabilillah",
         "Ibnu Sabil"
       ];
+
+      // =====================================================
+      // PEMBATASAN & VALIDASI INPUT NAMA (NO ANGKA) & WA (ANGKA SAJA)
+      // =====================================================
+      function sanitizeNameValue(val) {
+        return val.replace(/[0-9]/g, "");
+      }
+
+      function sanitizeWaValue(val) {
+        return val.replace(/[^0-9]/g, "");
+      }
+
+      function attachNameGuard(inputEl) {
+        if (!inputEl) return;
+
+        inputEl.addEventListener("keydown", function (e) {
+          if (!e.ctrlKey && !e.metaKey && !e.altKey && /^[0-9]$/.test(e.key)) {
+            e.preventDefault();
+          }
+        });
+
+        inputEl.addEventListener("input", function () {
+          const cleaned = sanitizeNameValue(this.value);
+          if (this.value !== cleaned) {
+            const pos = this.selectionStart;
+            this.value = cleaned;
+            if (typeof pos === "number") {
+              this.setSelectionRange(Math.max(0, pos - 1), Math.max(0, pos - 1));
+            }
+          }
+        });
+
+        inputEl.addEventListener("paste", function (e) {
+          e.preventDefault();
+          const pasted = (e.clipboardData || window.clipboardData).getData("text") || "";
+          const cleaned = sanitizeNameValue(pasted);
+          const start = this.selectionStart ?? this.value.length;
+          const end = this.selectionEnd ?? this.value.length;
+          this.value = this.value.slice(0, start) + cleaned + this.value.slice(end);
+          const nextPos = start + cleaned.length;
+          this.setSelectionRange(nextPos, nextPos);
+        });
+      }
+
+      function attachWaGuard(inputEl) {
+        if (!inputEl) return;
+
+        inputEl.addEventListener("keydown", function (e) {
+          const allowedControlKeys = [
+            "Backspace", "Delete", "Tab", "Escape", "Enter",
+            "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"
+          ];
+          if (allowedControlKeys.includes(e.key) || e.ctrlKey || e.metaKey || e.altKey) {
+            return;
+          }
+          if (!/^[0-9]$/.test(e.key)) {
+            e.preventDefault();
+          }
+        });
+
+        inputEl.addEventListener("input", function () {
+          const cleaned = sanitizeWaValue(this.value);
+          if (this.value !== cleaned) {
+            this.value = cleaned;
+          }
+        });
+
+        inputEl.addEventListener("paste", function (e) {
+          e.preventDefault();
+          const pasted = (e.clipboardData || window.clipboardData).getData("text") || "";
+          const cleaned = sanitizeWaValue(pasted);
+          const start = this.selectionStart ?? this.value.length;
+          const end = this.selectionEnd ?? this.value.length;
+          this.value = this.value.slice(0, start) + cleaned + this.value.slice(end);
+          const nextPos = start + cleaned.length;
+          this.setSelectionRange(nextPos, nextPos);
+        });
+      }
+
+      function isValidName(val) {
+        if (!val || val.length === 0) return false;
+        if (/[0-9]/.test(val)) return false;
+        return true;
+      }
+
+      function isValidWa(val) {
+        if (!val || val.length === 0) return false;
+        return /^[0-9]{8,15}$/.test(val);
+      }
+
+      // Pasang guard ke input statis
+      const namaPjInput = document.getElementById("namaPenanggungJawab");
+      const waPjInput = document.getElementById("waPenanggungJawab");
+      attachNameGuard(namaPjInput);
+      attachWaGuard(waPjInput);
 
       // Isi opsi RT Penanggung Jawab
       const rtPjSelect = document.getElementById("rtPenanggungJawab");
@@ -818,7 +916,7 @@
         const existingValues = [];
         rowsContainer.querySelectorAll(".penerima-row-card").forEach((card) => {
           existingValues.push({
-            nama: card.querySelector(".penerima-nama")?.value || "",
+            nama: sanitizeNameValue(card.querySelector(".penerima-nama")?.value || ""),
             alamat: card.querySelector(".penerima-alamat")?.value || "",
             rt: card.querySelector(".penerima-rt")?.value || "",
             golongan: card.querySelector(".penerima-golongan")?.value || ""
@@ -848,11 +946,11 @@
                   <input
                     type="text"
                     id="namaPenerima_${idx}"
-                    class="form-control penerima-nama"
+                    class="form-control penerima-nama nama-input"
                     placeholder="Nama calon penerima"
                     required
                   >
-                  <div class="field-error err-nama">Wajib diisi.</div>
+                  <div class="field-error err-nama">Wajib diisi (tanpa angka).</div>
                 </div>
               </div>
 
@@ -900,7 +998,10 @@
 
           rowsContainer.appendChild(card);
 
-          card.querySelector(".penerima-nama").value = prev.nama;
+          const namaEl = card.querySelector(".penerima-nama");
+          attachNameGuard(namaEl);
+          namaEl.value = prev.nama;
+
           card.querySelector(".penerima-alamat").value = prev.alamat;
           card.querySelector(".penerima-rt").value = prev.rt;
           card.querySelector(".penerima-golongan").value = prev.golongan;
@@ -915,9 +1016,6 @@
 
       const form = document.getElementById("formMustahiq");
       const btnAjukan = document.getElementById("btnAjukan");
-
-      const namaPjInput = document.getElementById("namaPenanggungJawab");
-      const waPjInput = document.getElementById("waPenanggungJawab");
       const alamatPjInput = document.getElementById("alamatPenanggungJawab");
 
       const pesanSukses = document.getElementById("pesanSukses");
@@ -941,14 +1039,19 @@
       form.addEventListener("submit", async function (e) {
         e.preventDefault();
 
-        const pjNama = namaPjInput.value.trim();
+        const pjNama = sanitizeNameValue(namaPjInput.value).trim();
+        namaPjInput.value = pjNama;
+
         const pjRt = rtPjSelect.value;
-        const pjWa = waPjInput.value.trim();
+
+        const pjWa = sanitizeWaValue(waPjInput.value).trim();
+        waPjInput.value = pjWa;
+
         const pjAlamat = alamatPjInput.value.trim();
 
-        const isPjValid = pjNama.length > 0;
+        const isPjValid = isValidName(pjNama);
         const isRtPjValid = pjRt.length > 0;
-        const isWaPjValid = pjWa.length > 0;
+        const isWaPjValid = isValidWa(pjWa);
         const isAlamatPjValid = pjAlamat.length > 0;
 
         toggleError(errPj, !isPjValid);
@@ -965,12 +1068,14 @@
           const rtEl = card.querySelector(".penerima-rt");
           const golonganEl = card.querySelector(".penerima-golongan");
 
-          const namaVal = namaEl.value.trim();
+          const namaVal = sanitizeNameValue(namaEl.value).trim();
+          namaEl.value = namaVal;
+
           const alamatVal = alamatEl.value.trim();
           const rtVal = rtEl.value;
           const golonganVal = golonganEl.value;
 
-          const namaOk = namaVal.length > 0;
+          const namaOk = isValidName(namaVal);
           const alamatOk = alamatVal.length > 0;
           const rtOk = rtVal.length > 0;
           const golonganOk = golonganVal.length > 0;
