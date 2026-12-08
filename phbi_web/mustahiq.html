@@ -116,7 +116,7 @@
        ===================================================== */
     main {
       flex: 1;
-      max-width: 920px;
+      max-width: 980px;
       width: 92%;
       margin: 35px auto 60px;
     }
@@ -248,17 +248,35 @@
       border-top: 1.5px dashed #d7e8de;
     }
 
-    .form-grid-2 {
+    .form-grid-pj-top {
       display: grid;
       grid-template-columns: 2fr 1fr;
       gap: 18px;
     }
 
-    .form-grid-penerima {
+    .form-grid-pj-bottom {
       display: grid;
-      grid-template-columns: 2fr 1fr;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .jumlah-bar {
+      display: flex;
+      align-items: flex-end;
       gap: 18px;
       margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .jumlah-box {
+      min-width: 240px;
+      flex: 0 0 260px;
+    }
+
+    .jumlah-hint {
+      font-size: 12.5px;
+      color: #556b5e;
+      padding-bottom: 12px;
     }
 
     .form-group {
@@ -270,9 +288,9 @@
       align-items: center;
       gap: 6px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       color: #1f3a2b;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .required-star {
@@ -282,8 +300,8 @@
     .form-control,
     .form-select {
       width: 100%;
-      padding: 13px 15px;
-      font-size: 14.5px;
+      padding: 12px 14px;
+      font-size: 14px;
       font-family: inherit;
       color: #24352b;
       background-color: #ffffff;
@@ -303,59 +321,46 @@
       box-shadow: 0 0 0 3px rgba(8, 127, 79, 0.14);
     }
 
-    /* Radio Button Mendatar 4 Atas & 4 Bawah */
-    .asnaf-radio-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+    /* Baris Inputan Dinamis Mustahiq */
+    .penerima-rows-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
     }
 
-    .asnaf-option {
-      position: relative;
-      cursor: pointer;
-      display: block;
+    .penerima-row-card {
+      background: #f8fbf9;
+      border: 1.5px solid #dcebe2;
+      border-radius: 12px;
+      padding: 16px;
     }
 
-    .asnaf-option input[type="radio"] {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .asnaf-pill {
+    .penerima-row-header {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0b5d3b;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      min-height: 46px;
-      padding: 10px 10px;
-      border: 1.5px solid #d5e3db;
-      border-radius: 10px;
-      background: #ffffff;
-      color: #24352b;
-      font-size: 13.5px;
-      font-weight: 600;
-      transition: all 0.2s ease;
-      user-select: none;
+      justify-content: space-between;
     }
 
-    .asnaf-option:hover .asnaf-pill {
-      border-color: #087f4f;
-      background: #f4faf6;
+    .penerima-row-grid {
+      display: grid;
+      grid-template-columns: 2.1fr 1.5fr 1fr 1.4fr;
+      gap: 12px;
+      align-items: start;
     }
 
-    .asnaf-option input[type="radio"]:checked + .asnaf-pill {
-      background: #e6f4ec;
-      border-color: #0b5d3b;
-      color: #0b5d3b;
-      font-weight: 700;
-      box-shadow: 0 0 0 2px rgba(11, 93, 59, 0.14);
+    .penerima-field .form-group {
+      margin-bottom: 0;
     }
 
     .field-error {
       color: #c62828;
-      font-size: 12.5px;
-      margin-top: 6px;
+      font-size: 12px;
+      margin-top: 5px;
       display: none;
     }
 
@@ -367,7 +372,7 @@
     .btn-submit {
       width: 100%;
       padding: 15px 24px;
-      margin-top: 8px;
+      margin-top: 6px;
       background: linear-gradient(135deg, #0b5d3b, #087f4f);
       color: #ffffff;
       font-size: 16px;
@@ -422,10 +427,15 @@
     }
 
     .alert-detail {
-      margin-top: 6px;
+      margin-top: 8px;
       font-size: 13px;
       font-weight: 400;
       color: #244734;
+    }
+
+    .alert-detail ul {
+      margin-top: 6px;
+      padding-left: 20px;
     }
 
     /* =====================================================
@@ -486,11 +496,14 @@
     }
 
     /* Responsif Tablet & HP */
+    @media (max-width: 960px) {
+      .penerima-row-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
     @media (max-width: 900px) {
       .guideline-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .asnaf-radio-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -498,8 +511,10 @@
     @media (max-width: 768px) {
       .nav-container { flex-direction: column; gap: 10px; }
       .guideline-grid { grid-template-columns: 1fr; }
-      .form-grid-2,
-      .form-grid-penerima { grid-template-columns: 1fr; }
+      .form-grid-pj-top,
+      .form-grid-pj-bottom,
+      .penerima-row-grid { grid-template-columns: 1fr; }
+      .jumlah-box { flex: 1 1 100%; }
       .form-container { padding: 22px 18px; }
     }
   </style>
@@ -610,9 +625,9 @@
     <div class="form-container">
       <form id="formMustahiq" novalidate>
 
-        <!-- BAGIAN ATAS: PENANGGUNG JAWAB & RT -->
+        <!-- BAGIAN ATAS: PENANGGUNG JAWAB -->
         <div class="form-section-title">👤 Data Penanggung Jawab Usulan</div>
-        <div class="form-grid-2">
+        <div class="form-grid-pj-top">
           <div class="form-group">
             <label class="field-label" for="namaPenanggungJawab">
               Nama Penanggung Jawab <span class="required-star">*</span>
@@ -632,88 +647,77 @@
             <label class="field-label" for="rtPenanggungJawab">
               RT <span class="required-star">*</span>
             </label>
-            <select id="rtPenanggungJawab" name="rtPenanggungJawab" class="form-select rt-select" required>
+            <select id="rtPenanggungJawab" name="rtPenanggungJawab" class="form-select" required>
               <option value="">-- Pilih RT --</option>
             </select>
             <div class="field-error" id="errRtPenanggungJawab">Silakan pilih RT penanggung jawab.</div>
           </div>
         </div>
 
-        <hr class="form-section-divider">
-
-        <!-- BAGIAN BAWAH: USULAN PENERIMA, RT, DAN 8 KATEGORI ASNAF -->
-        <div class="form-section-title">🤲 Data Usulan Penerima Zakat (Mustahiq)</div>
-        <div class="form-grid-penerima">
+        <div class="form-grid-pj-bottom">
           <div class="form-group" style="margin-bottom: 0;">
-            <label class="field-label" for="usulanNamaPenerima">
-              Usulan Nama Penerima <span class="required-star">*</span>
+            <label class="field-label" for="waPenanggungJawab">
+              Nomor WA <span class="required-star">*</span>
+            </label>
+            <input
+              type="tel"
+              id="waPenanggungJawab"
+              name="waPenanggungJawab"
+              class="form-control"
+              placeholder="Contoh: 081234567890"
+              required
+            >
+            <div class="field-error" id="errWaPenanggungJawab">Nomor WA penanggung jawab wajib diisi.</div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="field-label" for="alamatPenanggungJawab">
+              Alamat (Blok) <span class="required-star">*</span>
             </label>
             <input
               type="text"
-              id="usulanNamaPenerima"
-              name="usulanNamaPenerima"
+              id="alamatPenanggungJawab"
+              name="alamatPenanggungJawab"
               class="form-control"
-              placeholder="Masukkan nama calon mustahiq"
+              placeholder="Contoh: Blok A1 No. 12"
               required
             >
-            <div class="field-error" id="errNamaPenerima">Usulan nama penerima wajib diisi.</div>
-          </div>
-
-          <div class="form-group" style="margin-bottom: 0;">
-            <label class="field-label" for="rtPenerima">
-              RT <span class="required-star">*</span>
-            </label>
-            <select id="rtPenerima" name="rtPenerima" class="form-select rt-select" required>
-              <option value="">-- Pilih RT --</option>
-            </select>
-            <div class="field-error" id="errRtPenerima">Silakan pilih RT penerima.</div>
+            <div class="field-error" id="errAlamatPenanggungJawab">Alamat (Blok) penanggung jawab wajib diisi.</div>
           </div>
         </div>
 
-        <!-- KATEGORI: RADIO BUTTON MENDATAR (4 ATAS DAN 4 BAWAH) -->
-        <div class="form-group">
-          <label class="field-label">
-            Kategori Asnaf <span class="required-star">*</span>
-          </label>
-          <div class="asnaf-radio-grid" role="radiogroup" aria-label="Kategori Asnaf">
-            <!-- Baris Atas (4) -->
-            <label class="asnaf-option">
-              <input type="radio" name="kategoriAsnaf" value="Fakir" required>
-              <span class="asnaf-pill">Fakir</span>
-            </label>
-            <label class="asnaf-option">
-              <input type="radio" name="kategoriAsnaf" value="Miskin">
-              <span class="asnaf-pill">Miskin</span>
-            </label>
-            <label class="asnaf-option">
-              <input type="radio" name="kategoriAsnaf" value="Amil">
-              <span class="asnaf-pill">Amil</span>
-            </label>
-            <label class="asnaf-option">
-              <input type="radio" name="kategoriAsnaf" value="Mualaf">
-              <span class="asnaf-pill">Mualaf</span>
-            </label>
+        <hr class="form-section-divider">
 
-            <!-- Baris Bawah (4) -->
-            <label class="asnaf-option">
-              <input type="radio" name="kategoriAsnaf" value="Riqab">
-              <span class="asnaf-pill">Riqab</span>
-            </label>
-            <label class="asnaf-option">
-              <input type="radio" name="kategoriAsnaf" value="Gharimin">
-              <span class="asnaf-pill">Gharimin</span>
-            </label>
-            <label class="asnaf-option">
-              <input type="radio" name="kategoriAsnaf" value="Fisabilillah">
-              <span class="asnaf-pill">Fisabilillah</span>
-            </label>
-            <label class="asnaf-option">
-              <input type="radio" name="kategoriAsnaf" value="Ibnu Sabil">
-              <span class="asnaf-pill">Ibnu Sabil</span>
-            </label>
+        <!-- BAGIAN BAWAH: DATA USULAN PENERIMA ZAKAT (MUSTAHIQ) -->
+        <div class="form-section-title">🤲 Data Usulan Penerima Zakat (Mustahiq)</div>
+
+        <div class="jumlah-bar">
+          <div class="jumlah-box">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="field-label" for="jumlahDiusulkan">
+                Jumlah yang Diusulkan <span class="required-star">*</span>
+              </label>
+              <select id="jumlahDiusulkan" name="jumlahDiusulkan" class="form-select">
+                <option value="1" selected>1 orang</option>
+                <option value="2">2 orang</option>
+                <option value="3">3 orang</option>
+                <option value="4">4 orang</option>
+                <option value="5">5 orang</option>
+                <option value="6">6 orang</option>
+                <option value="7">7 orang</option>
+                <option value="8">8 orang</option>
+                <option value="9">9 orang</option>
+                <option value="10">10 orang</option>
+              </select>
+            </div>
           </div>
-          <div class="field-error" id="errKategori">Silakan pilih salah satu kategori asnaf.</div>
+          <div class="jumlah-hint">
+            Pilih jumlah (1–10) untuk menampilkan baris inputan usulan penerima sekaligus.
+          </div>
         </div>
+
+        <!-- CONTAINER BARIS INPUTAN DINAMIS -->
+        <div class="penerima-rows-wrapper" id="penerimaRowsContainer"></div>
 
         <!-- TOMBOL AJUKAN -->
         <button type="submit" class="btn-submit" id="btnAjukan">Ajukan</button>
@@ -773,33 +777,160 @@
         }
       }
 
-      // Isi opsi RT pada kedua drop box
-      document.querySelectorAll(".rt-select").forEach((selectEl) => {
-        validRTs.forEach((rtLabel) => {
-          const opt = document.createElement("option");
-          opt.value = rtLabel;
-          opt.textContent = rtLabel;
-          selectEl.appendChild(opt);
+      // Daftar 8 Golongan Asnaf
+      const daftarAsnaf = [
+        "Fakir",
+        "Miskin",
+        "Amil",
+        "Mualaf",
+        "Riqab",
+        "Gharimin",
+        "Fisabilillah",
+        "Ibnu Sabil"
+      ];
+
+      // Isi opsi RT Penanggung Jawab
+      const rtPjSelect = document.getElementById("rtPenanggungJawab");
+      validRTs.forEach((rtLabel) => {
+        const opt = document.createElement("option");
+        opt.value = rtLabel;
+        opt.textContent = rtLabel;
+        rtPjSelect.appendChild(opt);
+      });
+
+      const jumlahSelect = document.getElementById("jumlahDiusulkan");
+      const rowsContainer = document.getElementById("penerimaRowsContainer");
+
+      function buildRtOptionsHtml() {
+        return '<option value="">-- Pilih RT --</option>' +
+          validRTs.map((rt) => `<option value="${rt}">${rt}</option>`).join("");
+      }
+
+      function buildAsnafOptionsHtml() {
+        return '<option value="">-- Pilih Golongan --</option>' +
+          daftarAsnaf.map((asnaf) => `<option value="${asnaf}">${asnaf}</option>`).join("");
+      }
+
+      function renderPenerimaRows(count) {
+        const total = Math.max(1, Math.min(10, parseInt(count, 10) || 1));
+
+        // Pertahankan nilai yang sudah sempat diketik/dipilih pada baris yang masih ada
+        const existingValues = [];
+        rowsContainer.querySelectorAll(".penerima-row-card").forEach((card) => {
+          existingValues.push({
+            nama: card.querySelector(".penerima-nama")?.value || "",
+            alamat: card.querySelector(".penerima-alamat")?.value || "",
+            rt: card.querySelector(".penerima-rt")?.value || "",
+            golongan: card.querySelector(".penerima-golongan")?.value || ""
+          });
         });
+
+        rowsContainer.innerHTML = "";
+
+        for (let i = 0; i < total; i++) {
+          const prev = existingValues[i] || { nama: "", alamat: "", rt: "", golongan: "" };
+          const idx = i + 1;
+
+          const card = document.createElement("div");
+          card.className = "penerima-row-card";
+          card.dataset.index = String(idx);
+
+          card.innerHTML = `
+            <div class="penerima-row-header">
+              <span>Mustahiq #${idx}</span>
+            </div>
+            <div class="penerima-row-grid">
+              <div class="penerima-field">
+                <div class="form-group">
+                  <label class="field-label" for="namaPenerima_${idx}">
+                    Usulan Nama Penerima <span class="required-star">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="namaPenerima_${idx}"
+                    class="form-control penerima-nama"
+                    placeholder="Nama calon penerima"
+                    required
+                  >
+                  <div class="field-error err-nama">Wajib diisi.</div>
+                </div>
+              </div>
+
+              <div class="penerima-field">
+                <div class="form-group">
+                  <label class="field-label" for="alamatPenerima_${idx}">
+                    Alamat (Blok) <span class="required-star">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="alamatPenerima_${idx}"
+                    class="form-control penerima-alamat"
+                    placeholder="Contoh: Blok B2 No. 08"
+                    required
+                  >
+                  <div class="field-error err-alamat">Wajib diisi.</div>
+                </div>
+              </div>
+
+              <div class="penerima-field">
+                <div class="form-group">
+                  <label class="field-label" for="rtPenerima_${idx}">
+                    RT <span class="required-star">*</span>
+                  </label>
+                  <select id="rtPenerima_${idx}" class="form-select penerima-rt" required>
+                    ${buildRtOptionsHtml()}
+                  </select>
+                  <div class="field-error err-rt">Pilih RT.</div>
+                </div>
+              </div>
+
+              <div class="penerima-field">
+                <div class="form-group">
+                  <label class="field-label" for="golonganPenerima_${idx}">
+                    Usulan Golongan <span class="required-star">*</span>
+                  </label>
+                  <select id="golonganPenerima_${idx}" class="form-select penerima-golongan" required>
+                    ${buildAsnafOptionsHtml()}
+                  </select>
+                  <div class="field-error err-golongan">Pilih golongan.</div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          rowsContainer.appendChild(card);
+
+          card.querySelector(".penerima-nama").value = prev.nama;
+          card.querySelector(".penerima-alamat").value = prev.alamat;
+          card.querySelector(".penerima-rt").value = prev.rt;
+          card.querySelector(".penerima-golongan").value = prev.golongan;
+        }
+      }
+
+      // Render awal (1 baris) dan update saat dropdown jumlah berubah
+      renderPenerimaRows(jumlahSelect.value);
+      jumlahSelect.addEventListener("change", function () {
+        renderPenerimaRows(this.value);
       });
 
       const form = document.getElementById("formMustahiq");
       const btnAjukan = document.getElementById("btnAjukan");
+
       const namaPjInput = document.getElementById("namaPenanggungJawab");
-      const rtPjSelect = document.getElementById("rtPenanggungJawab");
-      const namaPenerimaInput = document.getElementById("usulanNamaPenerima");
-      const rtPenerimaSelect = document.getElementById("rtPenerima");
+      const waPjInput = document.getElementById("waPenanggungJawab");
+      const alamatPjInput = document.getElementById("alamatPenanggungJawab");
+
       const pesanSukses = document.getElementById("pesanSukses");
       const pesanError = document.getElementById("pesanError");
       const ringkasanPengajuan = document.getElementById("ringkasanPengajuan");
 
       const errPj = document.getElementById("errPenanggungJawab");
       const errRtPj = document.getElementById("errRtPenanggungJawab");
-      const errPenerima = document.getElementById("errNamaPenerima");
-      const errRtPenerima = document.getElementById("errRtPenerima");
-      const errKategori = document.getElementById("errKategori");
+      const errWaPj = document.getElementById("errWaPenanggungJawab");
+      const errAlamatPj = document.getElementById("errAlamatPenanggungJawab");
 
       function toggleError(el, show) {
+        if (!el) return;
         if (show) {
           el.classList.add("show");
         } else {
@@ -812,35 +943,70 @@
 
         const pjNama = namaPjInput.value.trim();
         const pjRt = rtPjSelect.value;
-        const penerimaNama = namaPenerimaInput.value.trim();
-        const penerimaRt = rtPenerimaSelect.value;
-        const checkedAsnaf = form.querySelector('input[name="kategoriAsnaf"]:checked');
-        const kategori = checkedAsnaf ? checkedAsnaf.value : "";
+        const pjWa = waPjInput.value.trim();
+        const pjAlamat = alamatPjInput.value.trim();
 
         const isPjValid = pjNama.length > 0;
         const isRtPjValid = pjRt.length > 0;
-        const isPenerimaValid = penerimaNama.length > 0;
-        const isRtPenerimaValid = penerimaRt.length > 0;
-        const isKategoriValid = kategori.length > 0;
+        const isWaPjValid = pjWa.length > 0;
+        const isAlamatPjValid = pjAlamat.length > 0;
 
         toggleError(errPj, !isPjValid);
         toggleError(errRtPj, !isRtPjValid);
-        toggleError(errPenerima, !isPenerimaValid);
-        toggleError(errRtPenerima, !isRtPenerimaValid);
-        toggleError(errKategori, !isKategoriValid);
+        toggleError(errWaPj, !isWaPjValid);
+        toggleError(errAlamatPj, !isAlamatPjValid);
 
-        if (!isPjValid || !isRtPjValid || !isPenerimaValid || !isRtPenerimaValid || !isKategoriValid) {
+        let allRowsValid = true;
+        const penerimaList = [];
+
+        rowsContainer.querySelectorAll(".penerima-row-card").forEach((card) => {
+          const namaEl = card.querySelector(".penerima-nama");
+          const alamatEl = card.querySelector(".penerima-alamat");
+          const rtEl = card.querySelector(".penerima-rt");
+          const golonganEl = card.querySelector(".penerima-golongan");
+
+          const namaVal = namaEl.value.trim();
+          const alamatVal = alamatEl.value.trim();
+          const rtVal = rtEl.value;
+          const golonganVal = golonganEl.value;
+
+          const namaOk = namaVal.length > 0;
+          const alamatOk = alamatVal.length > 0;
+          const rtOk = rtVal.length > 0;
+          const golonganOk = golonganVal.length > 0;
+
+          toggleError(card.querySelector(".err-nama"), !namaOk);
+          toggleError(card.querySelector(".err-alamat"), !alamatOk);
+          toggleError(card.querySelector(".err-rt"), !rtOk);
+          toggleError(card.querySelector(".err-golongan"), !golonganOk);
+
+          if (!namaOk || !alamatOk || !rtOk || !golonganOk) {
+            allRowsValid = false;
+          } else {
+            penerimaList.push({
+              usulan_nama_penerima: namaVal,
+              alamat_penerima: alamatVal,
+              rt_penerima: rtVal,
+              kategori_asnaf: golonganVal
+            });
+          }
+        });
+
+        if (!isPjValid || !isRtPjValid || !isWaPjValid || !isAlamatPjValid || !allRowsValid) {
           pesanSukses.classList.remove("show");
           pesanError.classList.remove("show");
           return;
         }
 
+        const batchId = "BATCH-" + Date.now();
         const payload = {
+          batch_id: batchId,
+          jumlah_diusulkan: penerimaList.length,
           penanggung_jawab: pjNama,
           rt_penanggung_jawab: pjRt,
-          usulan_nama_penerima: penerimaNama,
-          rt_penerima: penerimaRt,
-          kategori_asnaf: kategori
+          wa_penanggung_jawab: pjWa,
+          alamat_penanggung_jawab: pjAlamat,
+          penerima: penerimaList
         };
 
         btnAjukan.disabled = true;
@@ -858,12 +1024,21 @@
             });
           }
 
-          ringkasanPengajuan.textContent =
-            `Penanggung Jawab: ${pjNama} (${pjRt}) · Usulan Penerima: ${penerimaNama} (${penerimaRt}) · Kategori: ${kategori}`;
+          const listItemsHtml = penerimaList
+            .map((item, idx) =>
+              `<li><strong>${idx + 1}. ${item.usulan_nama_penerima}</strong> — ${item.alamat_penerima} (${item.rt_penerima}) · <em>${item.kategori_asnaf}</em></li>`
+            )
+            .join("");
+
+          ringkasanPengajuan.innerHTML =
+            `<div><strong>Penanggung Jawab:</strong> ${pjNama} (${pjRt}, ${pjAlamat}, WA: ${pjWa}) · <strong>Jumlah:</strong> ${penerimaList.length} orang</div>` +
+            `<ul>${listItemsHtml}</ul>`;
           pesanSukses.classList.add("show");
 
           form.reset();
-          [errPj, errRtPj, errPenerima, errRtPenerima, errKategori].forEach((el) => toggleError(el, false));
+          jumlahSelect.value = "1";
+          renderPenerimaRows(1);
+          [errPj, errRtPj, errWaPj, errAlamatPj].forEach((el) => toggleError(el, false));
           pesanSukses.scrollIntoView({ behavior: "smooth", block: "nearest" });
         } catch (err) {
           console.error("Gagal mengirim ke Google Sheets:", err);
