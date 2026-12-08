@@ -118,7 +118,7 @@
       flex: 1;
       max-width: 920px;
       width: 92%;
-      margin: 35px auto 50px;
+      margin: 35px auto 60px;
     }
 
     .page-title {
@@ -209,7 +209,6 @@
       line-height: 1.35;
     }
 
-    /* Catatan Tambahan Pengusulan */
     .guideline-note {
       margin-top: 15px;
       padding: 10px 14px;
@@ -221,23 +220,196 @@
     }
 
     /* =====================================================
-       GOOGLE FORM EMBED
+       FORMULIR PENGAJUAN MUSTAHIQ (GAYA WAKAF)
        ===================================================== */
     .form-container {
       background: #ffffff;
       border-radius: 16px;
-      overflow: hidden;
       box-shadow: 0 6px 22px rgba(0, 0, 0, 0.07);
       border: 1px solid #e1eee6;
-      padding: 10px;
+      padding: 32px 28px;
     }
 
-    iframe {
-      width: 100%;
-      height: 1200px;
+    .form-section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0b5d3b;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e3efe7;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-section-divider {
+      margin: 28px 0 24px;
       border: none;
-      border-radius: 12px;
+      border-top: 1.5px dashed #d7e8de;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 18px;
+    }
+
+    .form-grid-penerima {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label.field-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #1f3a2b;
+      margin-bottom: 8px;
+    }
+
+    .required-star {
+      color: #c62828;
+    }
+
+    .form-control,
+    .form-select {
+      width: 100%;
+      padding: 13px 15px;
+      font-size: 14.5px;
+      font-family: inherit;
+      color: #24352b;
+      background-color: #ffffff;
+      border: 1.5px solid #d5e3db;
+      border-radius: 10px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control::placeholder {
+      color: #8fa197;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: #087f4f;
+      box-shadow: 0 0 0 3px rgba(8, 127, 79, 0.14);
+    }
+
+    /* Radio Button Mendatar 4 Atas & 4 Bawah */
+    .asnaf-radio-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .asnaf-option {
+      position: relative;
+      cursor: pointer;
       display: block;
+    }
+
+    .asnaf-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .asnaf-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 46px;
+      padding: 10px 10px;
+      border: 1.5px solid #d5e3db;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #24352b;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .asnaf-option:hover .asnaf-pill {
+      border-color: #087f4f;
+      background: #f4faf6;
+    }
+
+    .asnaf-option input[type="radio"]:checked + .asnaf-pill {
+      background: #e6f4ec;
+      border-color: #0b5d3b;
+      color: #0b5d3b;
+      font-weight: 700;
+      box-shadow: 0 0 0 2px rgba(11, 93, 59, 0.14);
+    }
+
+    .field-error {
+      color: #c62828;
+      font-size: 12.5px;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .field-error.show {
+      display: block;
+    }
+
+    /* Tombol Ajukan */
+    .btn-submit {
+      width: 100%;
+      padding: 15px 24px;
+      margin-top: 8px;
+      background: linear-gradient(135deg, #0b5d3b, #087f4f);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-submit:hover {
+      box-shadow: 0 6px 16px rgba(11, 93, 59, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    /* Alert Sukses */
+    .alert-success {
+      display: none;
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: #e6f5ec;
+      border: 1.5px solid #2e8b57;
+      color: #0b5d3b;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .alert-success.show {
+      display: block;
+    }
+
+    .alert-detail {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 400;
+      color: #244734;
     }
 
     /* =====================================================
@@ -302,11 +474,17 @@
       .guideline-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+      .asnaf-radio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (max-width: 768px) {
       .nav-container { flex-direction: column; gap: 10px; }
       .guideline-grid { grid-template-columns: 1fr; }
+      .form-grid-2,
+      .form-grid-penerima { grid-template-columns: 1fr; }
+      .form-container { padding: 22px 18px; }
     }
   </style>
 </head>
@@ -332,13 +510,13 @@
         <!-- 2. TENTANG --><a href="profile.html">ℹ️ Tentang</a>
         <!-- 3. PENCERAMAH --><a href="penceramah.html">🎙️ Penceramah</a>
         <!-- 4. IFTHOR --><a href="ifthor.html">🍽️ Ifthor</a>
-        <!-- 5. PENGAJUAN MUSTAHIQ --><a href="mustahiq.html">🤲 Pengajuan Mustahiq</a>
+        <!-- 5. PENGAJUAN MUSTAHIQ --><a href="mustahiq.html" class="active">🤲 Pengajuan Mustahiq</a>
         <!-- 6. PENYALURAN ZAKAT / QURBAN --><a href="penyaluran.html">🤝 Penyaluran Zakat/ Qurban</a>
         <!-- 7. LAPORAN --><a href="rekap.html">📊 Laporan</a>
         <!-- 8. IDUL FITRI / IDUL ADHA --><a href="fitri.html">☪️ Idul Fitri/ Adha</a>
         <!-- 9. WAKAF --><a href="wakaf.html">🕌 Wakaf</a>
         <!-- 10. HEWAN KURBAN --> <a href="kurban.html">🐂 Hewan Kurban</a>
-        <!-- 11. ESTIMATOR DAGING --><a href="estimator.html">🥩 Estimator Zakat & Daging</a>
+        <!-- 11. ESTIMATOR DAGING --><a href="daging.html">🥩 Estimator Daging</a>
       </div>
     </div>
   </nav>
@@ -358,56 +536,48 @@
       </div>
 
       <div class="guideline-grid">
-        <!-- 1. Fakir -->
         <div class="guideline-item">
           <div class="guideline-icon">🏚️</div>
           <div class="guideline-title">1. Fakir</div>
           <div class="guideline-desc">Tidak memiliki harta/pekerjaan dan tidak mampu mencukupi kebutuhan pokok hidup.</div>
         </div>
 
-        <!-- 2. Miskin -->
         <div class="guideline-item">
           <div class="guideline-icon">🥣</div>
           <div class="guideline-title">2. Miskin</div>
           <div class="guideline-desc">Memiliki penghasilan atau harta, namun belum mencukupi kebutuhan pokok sehari-hari.</div>
         </div>
 
-        <!-- 3. Amil -->
         <div class="guideline-item">
           <div class="guideline-icon">📋</div>
           <div class="guideline-title">3. Amil</div>
           <div class="guideline-desc">Petugas/panitia yang ditunjuk mengelola penghimpunan dan penyaluran zakat.</div>
         </div>
 
-        <!-- 4. Mualaf -->
         <div class="guideline-item">
           <div class="guideline-icon">🌱</div>
           <div class="guideline-title">4. Mualaf</div>
           <div class="guideline-desc">Orang yang baru masuk Islam atau yang perlu dikuatkan keimanan dan hatinya.</div>
         </div>
 
-        <!-- 5. Riqab -->
         <div class="guideline-item">
           <div class="guideline-icon">🔓</div>
           <div class="guideline-title">5. Riqab</div>
           <div class="guideline-desc">Upaya memerdekakan budak / pembebasan dari perbudakan dan penindasan.</div>
         </div>
 
-        <!-- 6. Gharimin -->
         <div class="guideline-item">
           <div class="guideline-icon">🧾</div>
           <div class="guideline-title">6. Gharimin</div>
           <div class="guideline-desc">Orang yang berutang demi kebutuhan pokok halal dan kesulitan melunasinya.</div>
         </div>
 
-        <!-- 7. Fisabilillah -->
         <div class="guideline-item">
           <div class="guideline-icon">⚔️</div>
           <div class="guideline-title">7. Fisabilillah</div>
           <div class="guideline-desc">Pihak yang berjuang di jalan Allah untuk kemaslahatan dakwah dan umat Islam.</div>
         </div>
 
-        <!-- 8. Ibnu Sabil -->
         <div class="guideline-item">
           <div class="guideline-icon">🧳</div>
           <div class="guideline-title">8. Ibnu Sabil</div>
@@ -420,11 +590,125 @@
       </div>
     </section>
 
-    <!-- FORMULIR PENGAJUAN -->
+    <!-- FORMULIR PENGAJUAN MUSTAHIQ -->
     <div class="form-container">
-      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScS0wBKSE2jv-y7ucqGzZcX9Ah4zUah3WXWho6b7LZJbbtMTg/viewform?embedded=true">
-        Memuat Formulir Pengusulan Mustahiq...
-      </iframe>
+      <form id="formMustahiq" novalidate>
+
+        <!-- BAGIAN ATAS: PENANGGUNG JAWAB & RT -->
+        <div class="form-section-title">👤 Data Penanggung Jawab Usulan</div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="field-label" for="namaPenanggungJawab">
+              Nama Penanggung Jawab <span class="required-star">*</span>
+            </label>
+            <input
+              type="text"
+              id="namaPenanggungJawab"
+              name="namaPenanggungJawab"
+              class="form-control"
+              placeholder="Masukkan nama lengkap penanggung jawab"
+              required
+            >
+            <div class="field-error" id="errPenanggungJawab">Nama penanggung jawab wajib diisi.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="rtPenanggungJawab">
+              RT <span class="required-star">*</span>
+            </label>
+            <select id="rtPenanggungJawab" name="rtPenanggungJawab" class="form-select rt-select" required>
+              <option value="">-- Pilih RT --</option>
+            </select>
+            <div class="field-error" id="errRtPenanggungJawab">Silakan pilih RT penanggung jawab.</div>
+          </div>
+        </div>
+
+        <hr class="form-section-divider">
+
+        <!-- BAGIAN BAWAH: USULAN PENERIMA, RT, DAN 8 KATEGORI ASNAF -->
+        <div class="form-section-title">🤲 Data Usulan Penerima Zakat (Mustahiq)</div>
+        <div class="form-grid-penerima">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="field-label" for="usulanNamaPenerima">
+              Usulan Nama Penerima <span class="required-star">*</span>
+            </label>
+            <input
+              type="text"
+              id="usulanNamaPenerima"
+              name="usulanNamaPenerima"
+              class="form-control"
+              placeholder="Masukkan nama calon mustahiq"
+              required
+            >
+            <div class="field-error" id="errNamaPenerima">Usulan nama penerima wajib diisi.</div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="field-label" for="rtPenerima">
+              RT <span class="required-star">*</span>
+            </label>
+            <select id="rtPenerima" name="rtPenerima" class="form-select rt-select" required>
+              <option value="">-- Pilih RT --</option>
+            </select>
+            <div class="field-error" id="errRtPenerima">Silakan pilih RT penerima.</div>
+          </div>
+        </div>
+
+        <!-- KATEGORI: RADIO BUTTON MENDATAR (4 ATAS DAN 4 BAWAH) -->
+        <div class="form-group">
+          <label class="field-label">
+            Kategori Asnaf <span class="required-star">*</span>
+          </label>
+          <div class="asnaf-radio-grid" role="radiogroup" aria-label="Kategori Asnaf">
+            <!-- Baris Atas (4) -->
+            <label class="asnaf-option">
+              <input type="radio" name="kategoriAsnaf" value="Fakir" required>
+              <span class="asnaf-pill">Fakir</span>
+            </label>
+            <label class="asnaf-option">
+              <input type="radio" name="kategoriAsnaf" value="Miskin">
+              <span class="asnaf-pill">Miskin</span>
+            </label>
+            <label class="asnaf-option">
+              <input type="radio" name="kategoriAsnaf" value="Amil">
+              <span class="asnaf-pill">Amil</span>
+            </label>
+            <label class="asnaf-option">
+              <input type="radio" name="kategoriAsnaf" value="Mualaf">
+              <span class="asnaf-pill">Mualaf</span>
+            </label>
+
+            <!-- Baris Bawah (4) -->
+            <label class="asnaf-option">
+              <input type="radio" name="kategoriAsnaf" value="Riqab">
+              <span class="asnaf-pill">Riqab</span>
+            </label>
+            <label class="asnaf-option">
+              <input type="radio" name="kategoriAsnaf" value="Gharimin">
+              <span class="asnaf-pill">Gharimin</span>
+            </label>
+            <label class="asnaf-option">
+              <input type="radio" name="kategoriAsnaf" value="Fisabilillah">
+              <span class="asnaf-pill">Fisabilillah</span>
+            </label>
+            <label class="asnaf-option">
+              <input type="radio" name="kategoriAsnaf" value="Ibnu Sabil">
+              <span class="asnaf-pill">Ibnu Sabil</span>
+            </label>
+          </div>
+          <div class="field-error" id="errKategori">Silakan pilih salah satu kategori asnaf.</div>
+        </div>
+
+        <!-- TOMBOL AJUKAN -->
+        <button type="submit" class="btn-submit" id="btnAjukan">Ajukan</button>
+
+        <!-- PESAN SUKSES -->
+        <div class="alert-success" id="pesanSukses" role="status" aria-live="polite">
+          <div>✅ Usulan pengajuan telah diterima. Terima kasih</div>
+          <div class="alert-detail" id="ringkasanPengajuan"></div>
+        </div>
+
+      </form>
     </div>
   </main>
 
@@ -453,6 +737,112 @@
       © 2026/2027 Panitia Ramadhan, Idul Fitri, dan Idul Adha Masjid Ar Ridhwan
     </div>
   </footer>
+
+  <script>
+    (function () {
+      // Daftar RT 01 s.d. 14, mengecualikan RT 08, 09, 10, 14
+      const excludedRT = new Set([8, 9, 10, 14]);
+      const validRTs = [];
+      for (let i = 1; i <= 14; i++) {
+        if (!excludedRT.has(i)) {
+          validRTs.push("RT " + String(i).padStart(2, "0"));
+        }
+      }
+
+      // Isi opsi RT pada kedua drop box
+      document.querySelectorAll(".rt-select").forEach((selectEl) => {
+        validRTs.forEach((rtLabel) => {
+          const opt = document.createElement("option");
+          opt.value = rtLabel;
+          opt.textContent = rtLabel;
+          selectEl.appendChild(opt);
+        });
+      });
+
+      const form = document.getElementById("formMustahiq");
+      const namaPjInput = document.getElementById("namaPenanggungJawab");
+      const rtPjSelect = document.getElementById("rtPenanggungJawab");
+      const namaPenerimaInput = document.getElementById("usulanNamaPenerima");
+      const rtPenerimaSelect = document.getElementById("rtPenerima");
+      const pesanSukses = document.getElementById("pesanSukses");
+      const ringkasanPengajuan = document.getElementById("ringkasanPengajuan");
+
+      const errPj = document.getElementById("errPenanggungJawab");
+      const errRtPj = document.getElementById("errRtPenanggungJawab");
+      const errPenerima = document.getElementById("errNamaPenerima");
+      const errRtPenerima = document.getElementById("errRtPenerima");
+      const errKategori = document.getElementById("errKategori");
+
+      // Opsional: masukkan URL Google Apps Script Web App jika ingin menyimpan ke Google Sheets
+      const SCRIPT_ENDPOINT_URL = "";
+
+      function toggleError(el, show) {
+        if (show) {
+          el.classList.add("show");
+        } else {
+          el.classList.remove("show");
+        }
+      }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const pjNama = namaPjInput.value.trim();
+        const pjRt = rtPjSelect.value;
+        const penerimaNama = namaPenerimaInput.value.trim();
+        const penerimaRt = rtPenerimaSelect.value;
+        const checkedAsnaf = form.querySelector('input[name="kategoriAsnaf"]:checked');
+        const kategori = checkedAsnaf ? checkedAsnaf.value : "";
+
+        const isPjValid = pjNama.length > 0;
+        const isRtPjValid = pjRt.length > 0;
+        const isPenerimaValid = penerimaNama.length > 0;
+        const isRtPenerimaValid = penerimaRt.length > 0;
+        const isKategoriValid = kategori.length > 0;
+
+        toggleError(errPj, !isPjValid);
+        toggleError(errRtPj, !isRtPjValid);
+        toggleError(errPenerima, !isPenerimaValid);
+        toggleError(errRtPenerima, !isRtPenerimaValid);
+        toggleError(errKategori, !isKategoriValid);
+
+        if (!isPjValid || !isRtPjValid || !isPenerimaValid || !isRtPenerimaValid || !isKategoriValid) {
+          pesanSukses.classList.remove("show");
+          return;
+        }
+
+        const payload = {
+          penanggung_jawab: pjNama,
+          rt_penanggung_jawab: pjRt,
+          usulan_nama_penerima: penerimaNama,
+          rt_penerima: penerimaRt,
+          kategori_asnaf: kategori,
+          waktu_pengajuan: new Date().toISOString()
+        };
+
+        if (SCRIPT_ENDPOINT_URL) {
+          try {
+            await fetch(SCRIPT_ENDPOINT_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
+          } catch (err) {
+            console.error("Gagal mengirim ke endpoint:", err);
+          }
+        }
+
+        ringkasanPengajuan.textContent =
+          `Penanggung Jawab: ${pjNama} (${pjRt}) · Usulan Penerima: ${penerimaNama} (${penerimaRt}) · Kategori: ${kategori}`;
+        pesanSukses.classList.add("show");
+
+        form.reset();
+        [errPj, errRtPj, errPenerima, errRtPenerima, errKategori].forEach((el) => toggleError(el, false));
+        pesanSukses.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    })();
+  </script>
 
 </body>
 </html>
