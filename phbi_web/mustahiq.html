@@ -378,30 +378,46 @@
       transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
 
-    .btn-submit:hover {
+    .btn-submit:hover:not(:disabled) {
       box-shadow: 0 6px 16px rgba(11, 93, 59, 0.25);
       transform: translateY(-1px);
     }
 
-    .btn-submit:active {
+    .btn-submit:active:not(:disabled) {
       transform: translateY(0);
     }
 
-    /* Alert Sukses */
-    .alert-success {
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Alert Sukses & Error */
+    .alert-success,
+    .alert-error {
       display: none;
       margin-top: 20px;
       padding: 16px 18px;
       border-radius: 12px;
-      background: #e6f5ec;
-      border: 1.5px solid #2e8b57;
-      color: #0b5d3b;
       font-size: 14.5px;
       font-weight: 600;
       line-height: 1.5;
     }
 
-    .alert-success.show {
+    .alert-success {
+      background: #e6f5ec;
+      border: 1.5px solid #2e8b57;
+      color: #0b5d3b;
+    }
+
+    .alert-error {
+      background: #fdecea;
+      border: 1.5px solid #d32f2f;
+      color: #9a1c1c;
+    }
+
+    .alert-success.show,
+    .alert-error.show {
       display: block;
     }
 
@@ -506,17 +522,17 @@
       </div>
 
       <div class="nav-links">
-        <!-- 1. HOME --><a href="../puri.html">🏠 Home</a>
-        <!-- 2. TENTANG --><a href="profile.html">ℹ️ Tentang</a>
-        <!-- 3. PENCERAMAH --><a href="penceramah.html">🎙️ Penceramah</a>
-        <!-- 4. IFTHOR --><a href="ifthor.html">🍽️ Ifthor</a>
-        <!-- 5. PENGAJUAN MUSTAHIQ --><a href="mustahiq.html" class="active">🤲 Pengajuan Mustahiq</a>
-        <!-- 6. PENYALURAN ZAKAT / QURBAN --><a href="penyaluran.html">🤝 Penyaluran Zakat/ Qurban</a>
-        <!-- 7. LAPORAN --><a href="rekap.html">📊 Laporan</a>
-        <!-- 8. IDUL FITRI / IDUL ADHA --><a href="fitri.html">☪️ Idul Fitri/ Adha</a>
-        <!-- 9. WAKAF --><a href="wakaf.html">🕌 Wakaf</a>
-        <!-- 10. HEWAN KURBAN --> <a href="kurban.html">🐂 Hewan Kurban</a>
-        <!-- 11. ESTIMATOR DAGING --><a href="daging.html">🥩 Estimator Daging</a>
+        <a href="../puri.html">🏠 Home</a>
+        <a href="profile.html">ℹ️ Tentang</a>
+        <a href="penceramah.html">🎙️ Penceramah</a>
+        <a href="ifthor.html">🍽️ Ifthor</a>
+        <a href="mustahiq.html" class="active">🤲 Pengajuan Mustahiq</a>
+        <a href="penyaluran.html">🤝 Penyaluran Zakat/ Qurban</a>
+        <a href="rekap.html">📊 Laporan</a>
+        <a href="fitri.html">☪️ Idul Fitri/ Adha</a>
+        <a href="wakaf.html">🕌 Wakaf</a>
+        <a href="kurban.html">🐂 Hewan Kurban</a>
+        <a href="daging.html">🥩 Estimator Daging</a>
       </div>
     </div>
   </nav>
@@ -708,6 +724,11 @@
           <div class="alert-detail" id="ringkasanPengajuan"></div>
         </div>
 
+        <!-- PESAN GAGAL KONEKSI -->
+        <div class="alert-error" id="pesanError" role="alert">
+          ⚠️ Terjadi kendala jaringan saat mengirim data. Silakan coba beberapa saat lagi.
+        </div>
+
       </form>
     </div>
   </main>
@@ -740,6 +761,9 @@
 
   <script>
     (function () {
+      // GANTI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA (berakhiran /exec)
+      const SCRIPT_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbxl-an5v2djWr13RGLCW7uxV4K1FqWjNpobcd5eDp0ZJUGuzo2N7eirU9l2NH0zy_vH/exec";
+
       // Daftar RT 01 s.d. 14, mengecualikan RT 08, 09, 10, 14
       const excludedRT = new Set([8, 9, 10, 14]);
       const validRTs = [];
@@ -760,11 +784,13 @@
       });
 
       const form = document.getElementById("formMustahiq");
+      const btnAjukan = document.getElementById("btnAjukan");
       const namaPjInput = document.getElementById("namaPenanggungJawab");
       const rtPjSelect = document.getElementById("rtPenanggungJawab");
       const namaPenerimaInput = document.getElementById("usulanNamaPenerima");
       const rtPenerimaSelect = document.getElementById("rtPenerima");
       const pesanSukses = document.getElementById("pesanSukses");
+      const pesanError = document.getElementById("pesanError");
       const ringkasanPengajuan = document.getElementById("ringkasanPengajuan");
 
       const errPj = document.getElementById("errPenanggungJawab");
@@ -772,9 +798,6 @@
       const errPenerima = document.getElementById("errNamaPenerima");
       const errRtPenerima = document.getElementById("errRtPenerima");
       const errKategori = document.getElementById("errKategori");
-
-      // Opsional: masukkan URL Google Apps Script Web App jika ingin menyimpan ke Google Sheets
-      const SCRIPT_ENDPOINT_URL = "";
 
       function toggleError(el, show) {
         if (show) {
@@ -808,6 +831,7 @@
 
         if (!isPjValid || !isRtPjValid || !isPenerimaValid || !isRtPenerimaValid || !isKategoriValid) {
           pesanSukses.classList.remove("show");
+          pesanError.classList.remove("show");
           return;
         }
 
@@ -816,30 +840,38 @@
           rt_penanggung_jawab: pjRt,
           usulan_nama_penerima: penerimaNama,
           rt_penerima: penerimaRt,
-          kategori_asnaf: kategori,
-          waktu_pengajuan: new Date().toISOString()
+          kategori_asnaf: kategori
         };
 
-        if (SCRIPT_ENDPOINT_URL) {
-          try {
+        btnAjukan.disabled = true;
+        btnAjukan.textContent = "Mengirim usulan...";
+        pesanSukses.classList.remove("show");
+        pesanError.classList.remove("show");
+
+        try {
+          if (SCRIPT_ENDPOINT_URL && SCRIPT_ENDPOINT_URL.startsWith("https://")) {
             await fetch(SCRIPT_ENDPOINT_URL, {
               method: "POST",
               mode: "no-cors",
-              headers: { "Content-Type": "application/json" },
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
               body: JSON.stringify(payload)
             });
-          } catch (err) {
-            console.error("Gagal mengirim ke endpoint:", err);
           }
+
+          ringkasanPengajuan.textContent =
+            `Penanggung Jawab: ${pjNama} (${pjRt}) · Usulan Penerima: ${penerimaNama} (${penerimaRt}) · Kategori: ${kategori}`;
+          pesanSukses.classList.add("show");
+
+          form.reset();
+          [errPj, errRtPj, errPenerima, errRtPenerima, errKategori].forEach((el) => toggleError(el, false));
+          pesanSukses.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } catch (err) {
+          console.error("Gagal mengirim ke Google Sheets:", err);
+          pesanError.classList.add("show");
+        } finally {
+          btnAjukan.disabled = false;
+          btnAjukan.textContent = "Ajukan";
         }
-
-        ringkasanPengajuan.textContent =
-          `Penanggung Jawab: ${pjNama} (${pjRt}) · Usulan Penerima: ${penerimaNama} (${penerimaRt}) · Kategori: ${kategori}`;
-        pesanSukses.classList.add("show");
-
-        form.reset();
-        [errPj, errRtPj, errPenerima, errRtPenerima, errKategori].forEach((el) => toggleError(el, false));
-        pesanSukses.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
     })();
   </script>
